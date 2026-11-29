@@ -14,6 +14,8 @@ class WelcomeScreen extends StatelessWidget {
     // its colours and text styles. Never write a colour or a size by hand
     // when the theme already has it.
     final colors = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+
     return Scaffold(
       // SafeArea keeps the content away from the notch and the status bar.
       body: SafeArea(
@@ -22,9 +24,8 @@ class WelcomeScreen extends StatelessWidget {
           // A Column lays its children out top to bottom.
           child: Column(
             children: [
-              // TODO 6: Put a `const Spacer()` here, and another one just
-              // above the button's Row, so the button sits at the bottom and
-              // the rest is centred.
+              // TODO 6: First Spacer
+              const Spacer(),
               // A Stack draws its children on top of each other: the circle
               // first, then whatever comes next.
               Stack(
@@ -38,34 +39,52 @@ class WelcomeScreen extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                   ),
-                  // TODO 2: Replace the SizedBox and its Placeholder with the
-                  // illustration: Image.asset with the path
-                  // 'assets/images/welcome.png', width 180 and height 180.
-                  // Then list the file under `assets:` in pubspec.yaml, or the
-                  // app can't find it.
-                  const SizedBox(width: 180, height: 180, child: Placeholder()),
+                  // TODO 2: Image asset
+                  Image.asset(
+                    'assets/images/welcome.png',
+                    width: 180,
+                    height: 180,
+                  ),
                 ],
               ),
               const SizedBox(height: 32),
-              // TODO 3: Add `final text = Theme.of(context).textTheme;` under
-              // `colors` above. Then replace the Placeholder with two Text
-              // widgets, centred:
-              // the app name 'Roznamcha' in `text.displaySmall`, bold, in
-              // `colors.primary`; a `SizedBox(height: 8)`; then the greeting
-              // 'Assalam o Alaikum! Keep a diary of your days.' in
-              // `text.bodyLarge`, in `colors.onSurfaceVariant`.
-              const Placeholder(fallbackHeight: 96),
+              // TODO 3: App name and greeting
+              Text(
+                'Roznamcha',
+                textAlign: TextAlign.center,
+                style: text.displaySmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: colors.primary,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Assalam o Alaikum! Keep a diary of your days.',
+                textAlign: TextAlign.center,
+                style: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+              ),
               const SizedBox(height: 24),
-              // TODO 4: Replace the Placeholder with a Row of three FeatureItem
-              // widgets (see the bottom of this file), each wrapped in an
-              // Expanded so the three share the width equally:
-              // Icons.edit_note 'Write', Icons.mood 'Mood', Icons.lock_outline
-              // 'Private'.
-              const Placeholder(fallbackHeight: 56),
-              // TODO 5: Replace the Placeholder with the 'Get started' button:
-              // a FilledButton whose onPressed is an empty function, `() {}`,
-              // inside a Row and an Expanded, so it fills the width.
-              const Placeholder(fallbackHeight: 40),
+              // TODO 4: Three features
+              const Row(
+                children: [
+                  Expanded(child: FeatureItem(Icons.edit_note, 'Write')),
+                  Expanded(child: FeatureItem(Icons.mood, 'Mood')),
+                  Expanded(child: FeatureItem(Icons.lock_outline, 'Private')),
+                ],
+              ),
+              // TODO 6: Second Spacer
+              const Spacer(),
+              // TODO 5: Get started button
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: () {},
+                      child: const Text('Get started'),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

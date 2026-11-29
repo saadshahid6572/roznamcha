@@ -38,7 +38,7 @@ Replace this picture with your own. Take a screenshot of the finished welcome sc
 
 ## AI note
 
-Replace this line with one sentence that says what you asked AI, or write "I didn't use AI".
+I used AI to understand Flutter widgets, explain errors, and guide me step by step while completing the assignment.
 
 ## Next weeks
 

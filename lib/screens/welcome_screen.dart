@@ -18,6 +18,7 @@ class WelcomeScreen extends StatelessWidget {
     // when the theme already has it.
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+
     return Scaffold(
       // SafeArea keeps the content away from the notch and the status bar.
       body: SafeArea(
@@ -82,7 +83,7 @@ class WelcomeScreen extends StatelessWidget {
                       // TODO 1: Replace the empty function with `onGetStarted`,
                       // the callback this screen was given. A tap then reaches
                       // app_flow.dart.
-                      onPressed: () {},
+                      onPressed: onGetStarted,
                       child: const Text('Get started'),
                     ),
                   ),
@@ -107,6 +108,7 @@ class FeatureItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+
     return Column(
       children: [
         Icon(icon, size: 32, color: colors.primary),

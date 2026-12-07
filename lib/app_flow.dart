@@ -38,7 +38,9 @@ class _AppFlowState extends State<AppFlow> {
           // TODO 6: This line changes the state, but the screen doesn't know.
           // Wrap it in `setState(() { ... });`, so build runs again and
           // returns the home screen.
-          _name = value;
+          setState(() {
+            _name = value;
+          });
         },
       );
     }
@@ -47,7 +49,9 @@ class _AppFlowState extends State<AppFlow> {
         // TODO 2: This line changes the state, but the screen doesn't know.
         // Wrap it in `setState(() { ... });`, so build runs again and
         // returns the name form.
-        _started = true;
+        setState(() {
+          _started = true;
+        });
       },
     );
   }

@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Step 1 of Roznamcha: the welcome screen.
+/// Step 1 of Roznamcha: the welcome screen, built in week 3.
 ///
-/// Read the whole file first. The comments name the idea each part shows.
-/// Each `Placeholder` is a box that marks where a TODO goes; the app runs
-/// before you start, and it looks like a wireframe.
+/// Step 2 gives it one new thing: a callback for the button. The screen
+/// doesn't know what happens after "Get started". Whoever builds the screen
+/// decides, by passing a function in `onGetStarted` (see app_flow.dart).
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
+  const WelcomeScreen({super.key, required this.onGetStarted});
+
+  /// Called when the user taps "Get started". A function stored in a field.
+  final VoidCallback onGetStarted;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +18,6 @@ class WelcomeScreen extends StatelessWidget {
     // when the theme already has it.
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-
     return Scaffold(
       // SafeArea keeps the content away from the notch and the status bar.
       body: SafeArea(
@@ -24,10 +26,11 @@ class WelcomeScreen extends StatelessWidget {
           // A Column lays its children out top to bottom.
           child: Column(
             children: [
-              // TODO 6: First Spacer
+              // Two equal Spacers: the button sits at the bottom and the rest
+              // is centred.
               const Spacer(),
               // A Stack draws its children on top of each other: the circle
-              // first, then whatever comes next.
+              // first, then the illustration.
               Stack(
                 alignment: Alignment.center,
                 children: [
@@ -39,7 +42,6 @@ class WelcomeScreen extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                   ),
-                  // TODO 2: Image asset
                   Image.asset(
                     'assets/images/welcome.png',
                     width: 180,
@@ -48,13 +50,12 @@ class WelcomeScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 32),
-              // TODO 3: App name and greeting
               Text(
                 'Roznamcha',
                 textAlign: TextAlign.center,
                 style: text.displaySmall?.copyWith(
-                  fontWeight: FontWeight.bold,
                   color: colors.primary,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 8),
@@ -64,7 +65,8 @@ class WelcomeScreen extends StatelessWidget {
                 style: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
               ),
               const SizedBox(height: 24),
-              // TODO 4: Three features
+              // Three FeatureItems in a Row, each in an Expanded, so the three
+              // share the width equally.
               const Row(
                 children: [
                   Expanded(child: FeatureItem(Icons.edit_note, 'Write')),
@@ -72,13 +74,14 @@ class WelcomeScreen extends StatelessWidget {
                   Expanded(child: FeatureItem(Icons.lock_outline, 'Private')),
                 ],
               ),
-              // TODO 6: Second Spacer
               const Spacer(),
-              // TODO 5: Get started button
               Row(
                 children: [
                   Expanded(
                     child: FilledButton(
+                      // TODO 1: Replace the empty function with `onGetStarted`,
+                      // the callback this screen was given. A tap then reaches
+                      // app_flow.dart.
                       onPressed: () {},
                       child: const Text('Get started'),
                     ),

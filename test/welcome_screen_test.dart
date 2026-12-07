@@ -4,17 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:roznamcha/main.dart';
 import 'package:roznamcha/screens/welcome_screen.dart';
 
+import 'phone.dart';
+
 /// Builds the app on a 360 x 800 screen, the size of the design.
 Future<void> pumpApp(WidgetTester tester) async {
-  tester.view.physicalSize = const Size(1080, 2400);
-  tester.view.devicePixelRatio = 3.0;
-  addTearDown(tester.view.resetPhysicalSize);
-  addTearDown(tester.view.resetDevicePixelRatio);
-  await tester.pumpWidget(const RoznamchaApp());
+  await pumpOnPhone(tester, const RoznamchaApp());
 }
 
 void main() {
-  // These two tests pass before and after the TODOs: they check given code.
+  // Week 3's tests. All eleven pass: the welcome screen is given code now.
   testWidgets('The app opens on the welcome screen', (tester) async {
     await pumpApp(tester);
     expect(find.byType(WelcomeScreen), findsOneWidget);
@@ -26,7 +24,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  // TODO 1
+  // Week 3, TODO 1
   testWidgets('The theme is made from the design\'s seed colour', (
     tester,
   ) async {
@@ -37,7 +35,7 @@ void main() {
     expect(primary.toARGB32().toRadixString(16).toUpperCase(), 'FF006A63');
   });
 
-  // TODO 2
+  // Week 3, TODO 2
   testWidgets('The illustration is an Image loaded from assets', (
     tester,
   ) async {
@@ -47,7 +45,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  // TODO 3
+  // Week 3, TODO 3
   testWidgets('The app name is shown, centred', (tester) async {
     await pumpApp(tester);
     final name = find.text('Roznamcha');
@@ -63,7 +61,7 @@ void main() {
     );
   });
 
-  // TODO 4
+  // Week 3, TODO 4
   testWidgets('Three features sit in one Row, each in an Expanded', (
     tester,
   ) async {
@@ -88,7 +86,7 @@ void main() {
     );
   });
 
-  // TODO 5
+  // Week 3, TODO 5
   testWidgets('The Get started button is a FilledButton that can be pressed', (
     tester,
   ) async {
@@ -103,7 +101,7 @@ void main() {
     expect(tester.getSize(find.byType(FilledButton)).width, closeTo(312, 1));
   });
 
-  // TODO 6
+  // Week 3, TODO 6
   testWidgets('The button sits at the bottom', (tester) async {
     await pumpApp(tester);
     expect(tester.getBottomLeft(find.byType(FilledButton)).dy, closeTo(776, 1));
@@ -125,5 +123,16 @@ void main() {
     final below = buttonTop - featuresBottom;
     expect(above, greaterThan(0));
     expect(above, closeTo(below, 1));
+  });
+
+  // Week 4, TODO 1
+  testWidgets('Get started calls onGetStarted', (tester) async {
+    var called = false;
+    await pumpOnPhone(
+      tester,
+      MaterialApp(home: WelcomeScreen(onGetStarted: () => called = true)),
+    );
+    await tester.tap(find.text('Get started'));
+    expect(called, isTrue);
   });
 }

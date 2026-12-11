@@ -1,7 +1,7 @@
 name: roznamcha
-description: "Roznamcha, the course app of Mobile Application Development: step 2, the name form and the home screen."
+description: "Roznamcha, the course app of Mobile Application Development: step 3, the diary's entries in a list, with a detail screen and an add screen."
 publish_to: 'none'
-version: 0.2.0+1
+version: 0.3.0+1
 
 environment:
   sdk: ^3.14.0

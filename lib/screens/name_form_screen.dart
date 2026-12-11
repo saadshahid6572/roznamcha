@@ -23,9 +23,8 @@ class _NameFormScreenState extends State<NameFormScreen> {
   // The controller holds the text in the field, and lets _submit read it.
   final _nameController = TextEditingController();
 
-  // TODO 3: A controller must be released when the screen goes away, or it
-  // leaks. Override `dispose`: call `_nameController.dispose()`, then
-  // `super.dispose()` last. Put the method here, above `_validateName`.
+  // A controller must be released when the screen goes away, or it leaks.
+  // `super.dispose()` comes last.
   @override
   void dispose() {
     _nameController.dispose();
@@ -35,29 +34,23 @@ class _NameFormScreenState extends State<NameFormScreen> {
   /// Returns null when the name is fine, or the message to show under the
   /// field. The Form calls it with the field's text when it validates.
   String? _validateName(String? value) {
-    // TODO 4: Trim `value` (it may be null: use `?.` and `?? ''`). Return
-    // 'Please enter your name.' if the trimmed name is empty, and
-    // 'A name needs at least 2 letters.' if it is shorter than 2 characters.
-    // Otherwise return null: the name is fine.
+    // `value` may be null, so `?.` and `?? ''` (week 2). Spaces at both ends
+    // are not part of a name, so trim first.
     final name = value?.trim() ?? '';
-
     if (name.isEmpty) {
       return 'Please enter your name.';
     }
-
     if (name.length < 2) {
       return 'A name needs at least 2 letters.';
     }
-
     return null;
   }
 
   /// Runs when the user taps Continue, or the keyboard's done key.
   void _submit() {
-    // TODO 5: Ask the Form to validate: `_formKey.currentState!.validate()`
-    // runs every field's validator and returns true when all of them returned
-    // null. If it does, call `widget.onSubmit` with the trimmed text of
-    // `_nameController`.
+    // validate() runs every field's validator and returns true when all of
+    // them returned null. Only then does the name go up to whoever built
+    // this screen.
     if (_formKey.currentState!.validate()) {
       widget.onSubmit(_nameController.text.trim());
     }

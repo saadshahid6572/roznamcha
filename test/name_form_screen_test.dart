@@ -17,7 +17,7 @@ Future<void> pumpForm(
 }
 
 void main() {
-  // These two tests pass before and after the TODOs: they check given code.
+  // Week 4's tests. All six pass: the name form is given code now.
   testWidgets('The form shows a title, one text field and a Continue button', (
     tester,
   ) async {
@@ -32,7 +32,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  // TODO 3
+  // Week 4, TODO 3
   testWidgets('The name field\'s controller is disposed with the form', (
     tester,
   ) async {
@@ -47,7 +47,7 @@ void main() {
     expect(() => controller.addListener(() {}), throwsFlutterError);
   });
 
-  // TODO 4
+  // Week 4, TODO 4
   testWidgets('An empty name, or only spaces, shows an error', (tester) async {
     await pumpForm(tester);
     final form = tester.state<FormState>(find.byType(Form));
@@ -77,7 +77,7 @@ void main() {
     expect(find.text('A name needs at least 2 letters.'), findsNothing);
   });
 
-  // TODO 5
+  // Week 4, TODO 5
   testWidgets(
     'Continue with a valid name calls onSubmit with the trimmed name',
     (tester) async {

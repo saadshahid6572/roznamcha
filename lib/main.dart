@@ -18,7 +18,8 @@ class RoznamchaApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0F766E)),
       ),
-      // AppFlow decides which screen shows: welcome, the name form, or home.
+      // AppFlow shows the welcome screen until it knows the user's name, then
+      // the home screen.
       home: const AppFlow(),
     );
   }

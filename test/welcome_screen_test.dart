@@ -12,7 +12,8 @@ Future<void> pumpApp(WidgetTester tester) async {
 }
 
 void main() {
-  // Week 3's tests. All eleven pass: the welcome screen is given code now.
+  // Week 3's tests, and one from week 4 at the end. All twelve pass: the
+  // welcome screen is given code.
   testWidgets('The app opens on the welcome screen', (tester) async {
     await pumpApp(tester);
     expect(find.byType(WelcomeScreen), findsOneWidget);

@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// Step 1 of Roznamcha: the welcome screen, built in week 3.
 ///
-/// Step 2 gives it one new thing: a callback for the button. The screen
-/// doesn't know what happens after "Get started". Whoever builds the screen
-/// decides, by passing a function in `onGetStarted` (see app_flow.dart).
+/// Step 2 gave it a callback for the button. The screen doesn't know what
+/// happens after "Get started". Whoever builds the screen decides, by
+/// passing a function in `onGetStarted` (see app_flow.dart).
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key, required this.onGetStarted});
 
@@ -18,7 +18,6 @@ class WelcomeScreen extends StatelessWidget {
     // when the theme already has it.
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-
     return Scaffold(
       // SafeArea keeps the content away from the notch and the status bar.
       body: SafeArea(
@@ -80,9 +79,8 @@ class WelcomeScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: FilledButton(
-                      // TODO 1: Replace the empty function with `onGetStarted`,
-                      // the callback this screen was given. A tap then reaches
-                      // app_flow.dart.
+                      // The callback this screen was given: a function as a
+                      // value, with no parentheses. A tap reaches app_flow.dart.
                       onPressed: onGetStarted,
                       child: const Text('Get started'),
                     ),
@@ -108,7 +106,6 @@ class FeatureItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-
     return Column(
       children: [
         Icon(icon, size: 32, color: colors.primary),

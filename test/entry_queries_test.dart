@@ -14,7 +14,8 @@ List<String> titles(List<Entry> entries) {
 }
 
 void main() {
-  // This test passes before and after the TODOs: it checks given code.
+  // Week 5's tests. All seven pass: searching and sorting are given code
+  // now.
   test('The sample data has eight entries, the oldest first', () {
     expect(sampleEntries.length, 8);
     expect(sampleEntries.first.title, 'First day of the semester');
@@ -22,7 +23,7 @@ void main() {
     expect(sampleEntries.last.title, 'Rain in Lahore');
   });
 
-  // TODO 3
+  // Week 5, TODO 3
   test('Searching for chai finds both chai entries, in any letter case', () {
     const chai = ['Chai with Zain', 'Too much chai'];
     expect(titles(searchEntries(sampleEntries, 'chai')), chai);
@@ -37,7 +38,7 @@ void main() {
     expect(searchEntries(sampleEntries, '').length, 8);
   });
 
-  // TODO 4
+  // Week 5, TODO 4
   test('Newest first puts the latest date at the top', () {
     final sorted = sortEntries(sampleEntries, SortOrder.newestFirst);
     expect(sorted.first.title, 'Rain in Lahore');

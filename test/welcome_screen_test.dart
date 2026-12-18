@@ -4,11 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:roznamcha/main.dart';
 import 'package:roznamcha/screens/welcome_screen.dart';
 
+import 'fake_weather.dart';
 import 'phone.dart';
 
 /// Builds the app on a 360 x 800 screen, the size of the design.
 Future<void> pumpApp(WidgetTester tester) async {
-  await pumpOnPhone(tester, const RoznamchaApp());
+  await pumpOnPhone(tester, RoznamchaApp(loadWeather: fakeWeather));
 }
 
 void main() {

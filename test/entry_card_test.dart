@@ -26,7 +26,7 @@ Future<void> pumpCard(WidgetTester tester, {VoidCallback? onTap}) async {
 }
 
 void main() {
-  // This test passes before and after the TODOs: it checks given code.
+  // Week 5's tests. All three pass: the card is given code now.
   testWidgets('An entry card shows the title in a Card and reports a tap', (
     tester,
   ) async {
@@ -37,7 +37,7 @@ void main() {
     expect(taps, 1);
   });
 
-  // TODO 2
+  // Week 5, TODO 2
   testWidgets('An entry card shows the date under the title', (tester) async {
     await pumpCard(tester);
     final tile = tester.widget<ListTile>(find.byType(ListTile));

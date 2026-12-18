@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/home_screen.dart';
 import 'screens/name_form_screen.dart';
 import 'screens/welcome_screen.dart';
+import 'weather.dart';
 
 /// The flow from the welcome screen to the home screen.
 ///
@@ -11,8 +12,14 @@ import 'screens/welcome_screen.dart';
 /// Navigator: the name form is now a screen pushed on top of the welcome
 /// screen, so the phone's back button closes it. This widget still remembers
 /// the name, and its `build` still returns the screen that fits it.
+///
+/// Step 4 adds one thing: the function that loads the weather passes
+/// through here, on its way to the home screen.
 class AppFlow extends StatefulWidget {
-  const AppFlow({super.key});
+  const AppFlow({super.key, required this.loadWeather});
+
+  /// The function that loads the weather, for the home screen.
+  final WeatherLoader loadWeather;
 
   @override
   State<AppFlow> createState() => _AppFlowState();
@@ -53,7 +60,7 @@ class _AppFlowState extends State<AppFlow> {
     // local variables, not for fields).
     final name = _name;
     if (name != null) {
-      return HomeScreen(name: name);
+      return HomeScreen(name: name, loadWeather: widget.loadWeather);
     }
     return WelcomeScreen(onGetStarted: _openNameForm);
   }

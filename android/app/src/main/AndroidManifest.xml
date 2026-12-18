@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Step 4: the app asks a weather service on the internet. A debug
+         build gets this permission from the debug manifest. A release build
+         needs it here. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="roznamcha"
         android:name="${applicationName}"

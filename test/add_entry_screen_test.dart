@@ -38,7 +38,7 @@ Future<void> openAddScreen(
 }
 
 void main() {
-  // These two tests pass before and after the TODOs: they check given code.
+  // Week 5's tests. All five pass: the add screen is given code now.
   testWidgets('The add screen shows two fields, three moods and Save', (
     tester,
   ) async {
@@ -61,7 +61,7 @@ void main() {
     expect(form.validate(), isFalse);
   });
 
-  // TODO 7
+  // Week 5, TODO 7
   testWidgets('Save hands back an entry with the trimmed text and the mood', (
     tester,
   ) async {

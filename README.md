@@ -1,6 +1,6 @@
-# Roznamcha: week 5 starter (step 3)
+# Roznamcha: week 6 starter (step 4)
 
-This is Roznamcha, the course app of Mobile Application Development. You build it one step a week from week 3 to week 15, in this repo. This week is step 3: the diary's entries in a list that you can search and sort, a detail screen and an add screen.
+This is Roznamcha, the course app of Mobile Application Development. You build it one step a week from week 3 to week 15, in this repo. This week is step 4: the home screen shows the current temperature, loaded from a weather service on the internet, with a loading state and an error state.
 
 This project needs Flutter 3.50.0 or newer.
 
@@ -8,16 +8,16 @@ This project needs Flutter 3.50.0 or newer.
 
 Choose one of the two paths. The handout explains both, step by step.
 
-**Continue.** You already have a `roznamcha` repo, and its week 4 tests pass. Commit your work first. Then open a terminal in your repo's folder and run these commands, one at a time:
+**Continue.** You already have a `roznamcha` repo, and its week 5 tests pass. Commit your work first. Then open a terminal in your repo's folder and run these commands, one at a time:
 
 ```bash
-git remote add week5 https://github.com/hackingwithflutter/mad-05-roznamcha-entries.git
-git fetch week5
-git checkout week5/main -- .
-git commit -m "Week 5: add the step 3 starter"
+git remote add week6 https://github.com/hackingwithflutter/mad-06-roznamcha-weather.git
+git fetch week6
+git checkout week6/main -- .
+git commit -m "Week 6: add the step 4 starter"
 ```
 
-The template's version of every file replaces yours. Files that only you have, such as `screenshot.png`, stay.
+The template's version of every file replaces yours. Files that only you have, such as `screenshot.png` and your `AI_LOG.md`, stay.
 
 **Restart.** You have no working `roznamcha` repo. Make a new `roznamcha` repo from this template, as the handout says.
 
@@ -31,11 +31,11 @@ The template's version of every file replaces yours. Files that only you have, s
    flutter run
    ```
 
-The first build takes several minutes. The untouched starter goes from the welcome screen to the name form to the home screen. The home screen shows one entry only, and a tap on it or on the + button does nothing yet.
+`flutter pub get` downloads one new package this week, `dio`, so your laptop needs the internet. The untouched starter goes from the welcome screen to the name form to the home screen. Under the greeting, a line says `No weather yet.`, with a `Try again` button that does nothing yet.
 
 ## Your tasks
 
-Read `lib/app_flow.dart`, `lib/entry.dart`, `lib/sample_entries.dart`, `lib/entry_queries.dart`, `lib/widgets/entry_card.dart`, `lib/screens/home_screen.dart`, `lib/screens/entry_detail_screen.dart` and `lib/screens/add_entry_screen.dart` first, in that order; the comments explain the given code. Then do TODO 1 in `home_screen.dart`, TODO 2 in `entry_card.dart`, TODO 3 and 4 in `entry_queries.dart`, TODO 5 and 6 in `home_screen.dart` and TODO 7 in `add_entry_screen.dart`. The handout explains each, and shows the design.
+Read `lib/weather.dart`, `lib/weather_api.dart`, `lib/widgets/weather_line.dart`, `lib/screens/home_screen.dart`, `lib/app_flow.dart` and `lib/main.dart` first, in that order; the comments explain the given code. Then do TODO 1 in `weather.dart`, TODO 2 in `test/my_weather_test.dart`, TODO 3 and 4 in `weather_line.dart`, and TODO 5, 6 and 7 in `weather_api.dart`. The handout explains each, and shows the design.
 
 ## Tests
 
@@ -45,17 +45,21 @@ Run the tests with this command:
 flutter test
 ```
 
-There are 52 tests in nine files. On the untouched starter, 31 pass and 21 fail. The 31 that pass check given code, the screens of weeks 3 and 4 among it. The failing tests are expected. GitHub Actions runs the same tests on every push, so it shows a red cross until you finish. When all seven TODOs are done, the last line says `All tests passed!`
+There are 77 tests in thirteen files. On the untouched starter, 58 pass and 19 fail. The 58 that pass check given code, the screens of weeks 3, 4 and 5 among it. The failing tests are expected. No test uses the internet. GitHub Actions runs the same tests on every push, so it shows a red cross until you finish. TODO 2 adds a test of your own, so when all seven TODOs are done, the last line says `+78: All tests passed!`, or a higher number if you wrote more tests.
 
 ## My screenshot
 
-![The home screen with my entries on my phone](screenshot.png)
+![The home screen with the temperature on my phone](screenshot.png)
 
-Replace this picture with your own. Add one entry of your own in the app, take a screenshot of the home screen with that entry at the top of the list on your phone, name it `screenshot.png`, and put it in the top folder of this repository, next to this README.
+Replace this picture with your own. Take a screenshot of the home screen on your phone while it shows the temperature, name it `screenshot.png`, and put it in the top folder of this repository, next to this README.
 
 ## AI log
 
-From this week, AI may write code with you (AI Level 2), and you keep a log of how you used it. The log is the file `AI_LOG.md`, next to this README. The handout says what goes in it.
+You keep a log of how you used AI in the file `AI_LOG.md`, next to this README (AI Level 2). This template has no `AI_LOG.md`, so that it can't replace yours. On the continue path, your log from week 5 stays. The handout gives the heading to add for week 6, and the text of the whole file if you start a new one.
+
+## Thanks
+
+The weather comes from Open-Meteo (https://open-meteo.com/), which is free for apps like this one and needs no key. The app names it next to the temperature, as its licence asks.
 
 ## Next weeks
 

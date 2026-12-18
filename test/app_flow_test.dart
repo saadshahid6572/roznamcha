@@ -6,14 +6,16 @@ import 'package:roznamcha/screens/home_screen.dart';
 import 'package:roznamcha/screens/name_form_screen.dart';
 import 'package:roznamcha/screens/welcome_screen.dart';
 
+import 'fake_weather.dart';
 import 'phone.dart';
 
 void main() {
-  // Week 4's three tests, and one new one. All four pass: the flow is given
-  // code now. The name form is a route on the Navigator, so each test waits
-  // for the screen's animation to finish with pumpAndSettle.
+  // Week 4's three tests, and one from week 5. All four pass: the flow is
+  // given code. The name form is a route on the Navigator, so each test
+  // waits for the screen's animation to finish with pumpAndSettle. The app
+  // gets `fakeWeather`, so no test asks the internet.
   testWidgets('Tapping Get started opens the name form', (tester) async {
-    await pumpOnPhone(tester, const RoznamchaApp());
+    await pumpOnPhone(tester, RoznamchaApp(loadWeather: fakeWeather));
     await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
     expect(find.byType(NameFormScreen), findsOneWidget);
@@ -23,7 +25,7 @@ void main() {
   testWidgets(
     'Submitting an empty name shows the error and stays on the form',
     (tester) async {
-      await pumpOnPhone(tester, const RoznamchaApp());
+      await pumpOnPhone(tester, RoznamchaApp(loadWeather: fakeWeather));
       await tester.tap(find.text('Get started'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));
@@ -37,7 +39,7 @@ void main() {
   testWidgets('Submitting a name opens the home screen with the greeting', (
     tester,
   ) async {
-    await pumpOnPhone(tester, const RoznamchaApp());
+    await pumpOnPhone(tester, RoznamchaApp(loadWeather: fakeWeather));
     await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField), 'Ali');
@@ -48,11 +50,11 @@ void main() {
     expect(find.byType(NameFormScreen), findsNothing);
   });
 
-  // New in week 5: the form is on the Navigator's stack, so back closes it.
+  // Week 5: the form is on the Navigator's stack, so back closes it.
   testWidgets(
     'The back button on the name form returns to the welcome screen',
     (tester) async {
-      await pumpOnPhone(tester, const RoznamchaApp());
+      await pumpOnPhone(tester, RoznamchaApp(loadWeather: fakeWeather));
       await tester.tap(find.text('Get started'));
       await tester.pumpAndSettle();
       // The same as the phone's back button or back gesture.

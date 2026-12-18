@@ -7,8 +7,7 @@ import 'package:roznamcha/screens/entry_detail_screen.dart';
 import 'phone.dart';
 
 void main() {
-  // Both tests pass before and after the TODOs: the detail screen is given
-  // code.
+  // Week 5's tests. Both pass: the detail screen is given code.
   testWidgets('The detail screen shows the entry it was given', (tester) async {
     final entry = Entry(
       title: 'Chai with Zain',

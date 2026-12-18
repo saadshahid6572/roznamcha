@@ -2,13 +2,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:roznamcha/screens/home_screen.dart';
+import 'package:roznamcha/weather.dart';
 import 'package:roznamcha/widgets/entry_card.dart';
+import 'package:roznamcha/widgets/weather_line.dart';
 
+import 'fake_weather.dart';
 import 'phone.dart';
 
-/// Builds the home screen alone, on the phone-sized screen.
+/// Builds the home screen alone, on the phone-sized screen. The weather
+/// comes from `fakeWeather`, and the second pump lets it arrive.
 Future<void> pumpHome(WidgetTester tester) async {
-  await pumpOnPhone(tester, const MaterialApp(home: HomeScreen(name: 'Ali')));
+  await pumpOnPhone(
+    tester,
+    const MaterialApp(
+      home: HomeScreen(name: 'Ali', loadWeather: fakeWeather),
+    ),
+  );
+  await tester.pump();
 }
 
 /// True when the widget [above] finds is higher on the screen than [below].
@@ -17,8 +27,8 @@ bool isAbove(WidgetTester tester, Finder above, Finder below) {
 }
 
 void main() {
-  // These three tests pass before and after the TODOs: they check given code.
-  // The first two are week 4's.
+  // The tests of weeks 4 and 5. All nine pass: the list, the search and the
+  // sort are given code now.
   testWidgets('The home screen greets the user by name', (tester) async {
     await pumpHome(tester);
     expect(find.text('Hi, Ali'), findsOneWidget);
@@ -27,8 +37,11 @@ void main() {
   testWidgets('Nothing overflows on the home screen', (tester) async {
     await pumpOnPhone(
       tester,
-      const MaterialApp(home: HomeScreen(name: 'Fatima Noor')),
+      const MaterialApp(
+        home: HomeScreen(name: 'Fatima Noor', loadWeather: fakeWeather),
+      ),
     );
+    await tester.pump();
     expect(tester.takeException(), isNull);
   });
 
@@ -44,7 +57,7 @@ void main() {
     );
   });
 
-  // TODO 1
+  // Week 5, TODO 1
   testWidgets('The entries are in a ListView.builder, one item per entry', (
     tester,
   ) async {
@@ -63,7 +76,12 @@ void main() {
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(const MaterialApp(home: HomeScreen(name: 'Ali')));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: HomeScreen(name: 'Ali', loadWeather: fakeWeather),
+      ),
+    );
+    await tester.pump();
     final top = tester.widget<EntryCard>(find.byType(EntryCard).first).entry;
     expect(find.text(top.title), findsOneWidget);
     // Drag the list up by more than one card: the top entry leaves the screen.
@@ -73,7 +91,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  // TODO 3 (it also needs TODO 1)
+  // Week 5, TODO 3
   testWidgets('Typing in the search field shows only the matching entries', (
     tester,
   ) async {
@@ -85,7 +103,6 @@ void main() {
     expect(find.byType(EntryCard), findsNWidgets(2));
   });
 
-  // TODO 3
   testWidgets('A search with no match shows a message', (tester) async {
     await pumpHome(tester);
     await tester.enterText(find.byType(TextField), 'zebra');
@@ -94,7 +111,7 @@ void main() {
     expect(find.byType(EntryCard), findsNothing);
   });
 
-  // TODO 4 (it also needs TODO 1)
+  // Week 5, TODO 4
   testWidgets('The list starts with the newest entry at the top', (
     tester,
   ) async {
@@ -115,6 +132,52 @@ void main() {
     final first = find.text('Biryani on Sunday');
     final second = find.text('Chai with Zain');
     expect(isAbove(tester, first, second), isTrue);
-    expect(tester.getTopLeft(first).dy, lessThan(250));
+    expect(tester.getTopLeft(first).dy, lessThan(300));
+  });
+
+  // Week 6. These two tests pass before and after the TODOs: they check
+  // given code.
+  testWidgets('The weather line sits between the greeting and the search', (
+    tester,
+  ) async {
+    await pumpHome(tester);
+    final line = find.byType(WeatherLine);
+    expect(line, findsOneWidget);
+    expect(isAbove(tester, find.text('Hi, Ali'), line), isTrue);
+    expect(isAbove(tester, line, find.byType(TextField)), isTrue);
+  });
+
+  testWidgets('Typing in the search field does not load the weather again', (
+    tester,
+  ) async {
+    var loads = 0;
+    Future<Weather> countingWeather() async {
+      loads++;
+      return const Weather(temperature: 19.9, unit: '°C');
+    }
+
+    await pumpOnPhone(
+      tester,
+      MaterialApp(
+        home: HomeScreen(name: 'Ali', loadWeather: countingWeather),
+      ),
+    );
+    await tester.pump();
+    // Every key press rebuilds the home screen, and the weather line in it.
+    await tester.enterText(find.byType(TextField), 'c');
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'ch');
+    await tester.pump();
+    expect(loads, 1);
+  });
+
+  // TODO 3
+  testWidgets('The home screen shows the temperature under the greeting', (
+    tester,
+  ) async {
+    await pumpHome(tester);
+    final temperature = find.textContaining('20°C');
+    expect(temperature, findsOneWidget);
+    expect(isAbove(tester, find.text('Hi, Ali'), temperature), isTrue);
   });
 }

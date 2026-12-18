@@ -1,12 +1,13 @@
 name: roznamcha
-description: "Roznamcha, the course app of Mobile Application Development: step 3, the diary's entries in a list, with a detail screen and an add screen."
+description: "Roznamcha, the course app of Mobile Application Development: step 4, the current temperature on the home screen, loaded from the internet."
 publish_to: 'none'
-version: 0.3.0+1
+version: 0.4.0+1
 
 environment:
   sdk: ^3.14.0
 
 dependencies:
+  dio: ^5.11.1
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
